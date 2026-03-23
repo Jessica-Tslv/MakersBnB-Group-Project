@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MakersBnB | Your Spaces</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+
+            gap: 20px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #ff5a5f;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .page-container-req-you-made {
+            max-width: 900px;
+            margin: 0 auto;
+            margin-top: 35px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .list-space-button {
+            padding: 12px 18px;
+            background-color: #ff5a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .list-space-button:hover {
+            background-color: #e04b50;
+        }
+
+        .spaces-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .space-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .space-card-back {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            width: fit-content;
+            margin: 40px auto;
+            /* centers horizontally and gives vertical spacing */
+            text-align: center;
+        }
+
+        .space-card h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .space-description {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .space-meta {
+            font-size: 14px;
+            color: black;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #ff5a5f;
+            margin-top: 8px;
+        }
+
+        .book-button {
+            margin-top: 15px;
+            padding: 10px 14px;
+            background-color: #ff5a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .book-button:hover {
+            background-color: #e04b50;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-btn {
+            background-color: white;
+            color: #ff5a5f;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #ff5a5f;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #ff5a5f;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container-req-you-made">
+
+        <h1>Requests you've made</h1>
+
+        <div class="spaces-list">
+
+            {% if requests_made|length == 0 %}
+            <p class="space-meta" style="text-align:center;">You haven't requested any spaces yet.</p>
+            {% endif %}
+
+            {% for request in requests_made %}
+            {% for space in space_ids %}
+            {% if space.id == request.space_id %}
+
+            <div class="space-card">
+
+                <h2>{{ space.name }}</h2>
+
+                <p class="space-description">
+                    {{ space.description }}
+                </p>
+
+                <p class="price">
+                    £{{ space.price }} per night
+                </p>
+
+                <p class="space-meta">
+                    Check In: {{ request.check_in_date }} <br>
+                    Check Out: {{ request.check_out_date }} <br>
+
+                    {% if request.confirmed == True %}
+                    Status: Confirmed
+                    {% elif request.confirmed == False %}
+                    Status: Rejected
+                    {% else %}
+                    Status: Pending
+                    {% endif %}
+
+
+                </p>
+
+            </div>
+
+            {% endif %}
+            {% endfor %}
+            {% endfor %}
+
+        </div>
+
+    </div>
+    <div class="page-container">
+        <div class="top-actions">
+            <a href="/userpage" class="nav-btn">Home</a>
+            <a href="{{ url_for('get_login', msg='You\'ve been logged out.') }}" class="nav-btn">Logout</a>
+        </div>
+
+        <h1>Requests you've received</h1>
+
+        <div class="spaces-list">
+
+            {% if not received_bookings %}
+            <p class="space-meta" style="text-align:center;">You haven't recieved any requests yet.</p>
+            {% endif %}
+
+            {% for booking in received_bookings %}
+            {% for user_space in users_spaces %}
+            {% if user_space.id|string == booking.space_id|string %}
+            <div class="space-card">
+
+                <h2>{{ user_space.name }}</h2>
+
+                <p class="space-description">
+                    {{ user_space.description }}
+                </p>
+
+                <p class="price">
+                    £{{ user_space.price }} per night!!!
+                </p>
+
+                <p class="space-meta">
+
+
+                    Check In: {{ booking.check_in_date }} <br>
+                    Check Out: {{ booking.check_out_date }} <br>
+
+                    {% if booking.confirmed == True %}
+                    Status: Confirmed
+                    {% elif booking.confirmed == False %}
+                    Status: Rejected
+                    {% else %}
+                    Status: Pending
+                    {% endif %}
+                </p>
+                <p> Would you like to confirm or deny this booking?</p>
+                <form action="/booking/{{ booking.id }}/respond" method="POST">
+                    <button type="submit" name="action" value="confirm">Confirm</button>
+                    <button type="submit" name="action" value="reject">Reject</button>
+                </form>
+
+
+            </div>
+
+            {% endif %}
+            {% endfor %}
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    </div>
+
+</body>
+
+</html>

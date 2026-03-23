@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>MakersBnB | Userpage</title>
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                    url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+    .home-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(5px);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 1.5rem;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff5a5f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e04b50;
+    }
+
+    .top-nav {
+      position: absolute;
+      top: 20px;
+      right: calc((100% - 400px) / 2);
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background-color: white;
+      color: #ff5a5f;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid #ff5a5f;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: #ff5a5f;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <body>
+    <div class="top-nav">
+      <a href="{{ url_for('get_login', msg='You\'ve been logged out.') }}" class="nav-btn">Logout</a>
+    </div>
+
+    <div class="home-card">
+      <h1>Hi {{ name }}</h1>
+
+    <div class="button-group">
+      <a href="/spaces"><button>Book a Space</button></a>
+      <a href="/spaces/new"><button>List a Space</button></a>
+      <a href="/spaces/your_spaces"><button>Spaces You've Listed</button></a>
+      <a href="/requests"><button>Requested Spaces</button></a>
+    </div>
+
+  </body>
+
+</html>

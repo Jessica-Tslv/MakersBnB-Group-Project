@@ -1,0 +1,86 @@
+<!-- 
+                     {% if not (booking.confirmed == False) and not (booking.confirmed == True) %}
+                        <p> Would you like to confirm or deny this booking?</p>
+                        <form action="/booking/{{ booking.id }}/respond" method="POST">
+                            <button type="submit" name="action" value="confirm">Confirm</button>
+                            <button type="submit" name="action" value="reject">Reject</button>
+                        </form>
+                    
+                    {% else %}
+                         <p> Your Decision has been processed</p>
+                    {% endif %} -->
+
+     <!-- <div class="spaces-list">
+
+        {% if received_bookings|length == 0 %}
+            <p class="space-meta" style="text-align:center;">You haven't recieved any requests yet.</p>
+        {% endif %}
+
+        {% for booking in received_bookings %}
+            {% for user_space in users_spaces %}
+                {% if user_space.id|string == booking.space_id|string %}    
+                <div class="space-card">
+
+                    <h2>{{ user_space.name }}</h2>
+
+                    <p class="space-description">
+                        {{ user_space.description }}
+                    </p>
+
+                    <p class="price">
+                        £{{ user_space.price }} per night!!!
+                    </p>
+
+                    <p class="space-meta">
+
+
+                       Check In: {{ booking.check_in_date }} <br>
+                        Check Out: {{ booking.check_out_date }} <br>
+
+                        {% if booking.confirmed == True %}
+                            Status: Confirmed
+                        {% elif booking.confirmed == False %}
+                            Status: Rejected
+                        {% else %}
+                            Status: Pending
+                        {% endif %}
+                    </p>
+
+                     {% if not (booking.confirmed == False) and not (booking.confirmed == True) %}
+                        <p> Would you like to confirm or deny this booking?</p>
+                        <form action="/booking/{{ booking.id }}/respond" method="POST">
+                            <button type="submit" name="action" value="confirm">Confirm</button>
+                            <button type="submit" name="action" value="reject">Reject</button>
+                        </form>
+                    
+                    {% else %}
+                         <p> Your Decision has been processed</p>
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+
+    </div> -->
+
+
+<!--
+
+# @app.route('/spaces/<id>/book', methods=["POST"])
+# def book_space(id):
+#     connection = get_flask_database_connection(app)
+#     repository = BookingRepository(connection)
+#     check_in_date = request.form['check_in_date']
+#     check_out_date = request.form['check_out_date']
+#     space_id = id
+#     user_id = session['user_id']
+#     # confirmed = Null
+#     new_booking = Booking(None, space_id, user_id, check_in_date, check_out_date, None) 
+#     repository.create(new_booking)
+#     print('SPACE BOOKED!')
+#     return redirect('/userpage')
+
+
+-->

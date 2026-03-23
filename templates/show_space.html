@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>MakersBnB | Space Details</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .page-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .space-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .space-description {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .space-meta {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #ff5a5f;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #ff5a5f;
+        }
+
+        .book-button {
+            margin-top: 20px;
+            padding: 12px 18px;
+            background-color: #ff5a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .book-button:hover {
+            background-color: #e04b50;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #ff5a5f;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            right: calc((100% - 700px) / 2);
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: white;
+            color: #ff5a5f;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #ff5a5f;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #ff5a5f;
+            color: white;
+        }
+    </style>
+
+</head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<body>
+    <div class="top-nav">
+        <a href="/userpage" class="nav-btn">Home</a>
+        <a href="{{ url_for('get_login', msg='You\'ve been logged out.') }}" class="nav-btn">Logout</a>
+    </div>
+
+    <div class="page-container">
+
+        <h1>{{ space.name }}</h1>
+
+        <div class="space-card">
+
+            <p class="space-description">
+                {{ space.description }}
+            </p>
+
+            <p class="price">
+                £{{ space.price }} per night
+            </p>
+
+            <p class="space-meta">
+                Available from {{ space.availability_start }} to {{ space.availability_end }}
+            </p>
+
+            <form action="/spaces/{{ space.id }}/book" method="POST">
+                <div class="form-group">
+                    <label for="check_in_date">Choose a Check in date</label>
+                    <input type="date" id="check_in_date" name="check_in_date" min="{{ space.availability_start }}"
+                        max="{{ space.availability_end }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="check_out_date">Choose a Check out date</label>
+                    <input type="date" id="check_out_date" name="check_out_date" min="{{ space.availability_start }}"
+                        max="{{ space.availability_end }}" required>
+                </div>
+
+                <button type="submit" class="book-button">Request to Book</button>
+            </form>
+
+            <a href="/spaces" class="back-link">← Back to spaces</a>
+        </div>
+    </div>
+
+<script>
+    // 1. Get dates from Flask
+    const unavailableDates = {{ unavailable_dates | default([]) | tojson }};
+
+    // 2. Initialize Flatpickr for Check-in
+    const checkInPicker = flatpickr("#check_in_date", {
+        dateFormat: "Y-m-d",
+        minDate: "{{ space.availability_start }}",
+        maxDate: "{{ space.availability_end }}",
+        disable: unavailableDates, // This grays them out!
+        onChange: function(selectedDates, dateStr) {
+            // When check-in is picked, make sure check-out starts after it
+            checkOutPicker.set("minDate", dateStr);
+        }
+    });
+
+    // 3. Initialize Flatpickr for Check-out
+    const checkOutPicker = flatpickr("#check_out_date", {
+        dateFormat: "Y-m-d",
+        minDate: "{{ space.availability_start }}",
+        maxDate: "{{ space.availability_end }}",
+        disable: unavailableDates // This grays them out!
+    });
+</script>
+</body>
+
+</html>

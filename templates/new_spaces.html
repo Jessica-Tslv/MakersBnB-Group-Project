@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>MakersBnB | List a Space</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .page-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff5a5f;
+        }
+
+        .submit-button {
+            margin-top: 15px;
+            padding: 12px 18px;
+            background-color: #ff5a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            background-color: #e04b50;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #ff5a5f;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            right: calc((100% - 700px) / 2);
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: white;
+            color: #ff5a5f;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #ff5a5f;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #ff5a5f;
+            color: white;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <div class="top-nav">
+        <a href="/userpage" class="nav-btn">Home</a>
+        <a href="{{ url_for('get_login', msg='You\'ve been logged out.') }}" class="nav-btn">Logout</a>
+    </div>
+
+    <div class="page-container">
+
+        <h1>List Your Space</h1>
+
+        <div class="form-card">
+
+            <form action="/spaces" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Space Name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. Cozy City Apartment" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price per night (£)</label>
+                    <input type="number" id="price" name="price" placeholder="e.g. 120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="Describe your space..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability_start">Available From</label>
+                    <input type="date" id="availability_start" name="availability_start" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability_end">Available Until</label>
+                    <input type="date" id="availability_end" name="availability_end" required>
+                </div>
+
+                <button type="submit" class="submit-button">List this Space</button>
+
+            </form>
+
+            <a href="/userpage" class="back-link">← Back to Main Menu</a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

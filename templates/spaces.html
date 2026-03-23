@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>MakersBnB | Spaces</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #ff5a5f;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+
+
+        .page-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .list-space-button {
+            padding: 12px 18px;
+            background-color: #ff5a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .list-space-button:hover {
+            background-color: #e04b50;
+        }
+
+        .spaces-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .space-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .space-card-back {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            width: fit-content;
+            margin: 40px auto 0 auto;
+            text-align: center;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .space-card h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .space-description {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .space-meta {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #ff5a5f;
+            margin-top: 8px;
+        }
+
+        .book-button {
+            margin-top: 15px;
+            padding: 10px 14px;
+            background-color: #ff5a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .book-button:hover {
+            background-color: #e04b50;
+        }
+
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            right: calc((100% - 700px) / 2);
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: white;
+            color: #ff5a5f;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #ff5a5f;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #ff5a5f;
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="top-nav">
+        <a href="/userpage" class="nav-btn">Home</a>
+        <a href="{{ url_for('get_login', msg='You\'ve been logged out.') }}" class="nav-btn">Logout</a>
+    </div>
+
+    <div class="page-container">
+
+        <h1>Available Spaces</h1>
+
+        <div class="top-actions">
+            <a href="/spaces/new" class="list-space-button">List a Space</a>
+        </div>
+
+        <div class="spaces-list">
+
+            {% for space in spaces %}
+
+            <div class="space-card">
+
+                <h2>{{ space.name }}</h2>
+
+                <p class="space-description">
+                    {{ space.description }}
+                </p>
+
+                <p class="price">
+                    £{{ space.price }} per night
+                </p>
+
+                <p class="space-meta">
+                    Available from {{ space.availability_start }} to {{ space.availability_end }}
+                </p>
+
+                {% if space.bookable %} <a href="/spaces/{{ space.id }}">
+                    <button class="book-button">Book this space</button>
+                </a>
+                {% else %}
+
+                <p class="space-meta">Currently unavailable</p>
+                {% endif %}
+
+
+            </div>
+
+            {% endfor %}
+
+
+
+        </div>
+
+        <div class="space-card-back">
+            <a href="/userpage" class="back-link">← Back to Main Menu</a>
+        </div>
+    </div>
+
+    <div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
